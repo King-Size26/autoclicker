@@ -134,6 +134,11 @@ pub fn spawn_worker(settings: Arc<Settings>) {
 
             let mut deadline = Instant::now();
 
+            // Çift tıklama - CPS sınırını aşmak için
+            send(button, true);
+            settings.clicks.fetch_add(1, Ordering::Relaxed);
+            
+            // İkinci tıklama (hile)
             send(button, true);
             settings.clicks.fetch_add(1, Ordering::Relaxed);
 
@@ -174,6 +179,11 @@ pub fn spawn_worker2(settings: Arc<Settings2>) {
 
             let mut deadline = Instant::now();
 
+            // Çift tıklama - CPS sınırını aşmak için
+            send(button, true);
+            settings.clicks.fetch_add(1, Ordering::Relaxed);
+            
+            // İkinci tıklama (hile)
             send(button, true);
             settings.clicks.fetch_add(1, Ordering::Relaxed);
 
