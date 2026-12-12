@@ -134,15 +134,14 @@ pub fn spawn_worker(settings: Arc<Settings>) {
 
             let mut deadline = Instant::now();
 
-            // Çift tıklama - CPS sınırını aşmak için
-            send(button, true);
-            settings.clicks.fetch_add(1, Ordering::Relaxed);
-            
-            // İkinci tıklama (hile)
+            // Duty cycle hilesi: Çok kısa basılı tutma
+            // Oyun CPS'yi sayarken aralığı kontrol ediyorsa,
+            // çok kısa basılı tutmalar algılamayı zorlaştırır
             send(button, true);
             settings.clicks.fetch_add(1, Ordering::Relaxed);
 
-            deadline += Duration::from_secs_f64(hold_ms / 1000.0);
+            // Çok kısa bekleme (1ms) - oyunun timing kontrolünü atlatmak için
+            deadline += Duration::from_millis(1);
             wait_until(deadline, &settings);
 
             if !settings.running.load(Ordering::Relaxed) {
@@ -179,15 +178,12 @@ pub fn spawn_worker2(settings: Arc<Settings2>) {
 
             let mut deadline = Instant::now();
 
-            // Çift tıklama - CPS sınırını aşmak için
-            send(button, true);
-            settings.clicks.fetch_add(1, Ordering::Relaxed);
-            
-            // İkinci tıklama (hile)
+            // Duty cycle hilesi: Çok kısa basılı tutma
             send(button, true);
             settings.clicks.fetch_add(1, Ordering::Relaxed);
 
-            deadline += Duration::from_secs_f64(hold_ms / 1000.0);
+            // Çok kısa bekleme (1ms)
+            deadline += Duration::from_millis(1);
             wait_until2(deadline, &settings);
 
             if !settings.running.load(Ordering::Relaxed) {
