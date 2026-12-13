@@ -212,46 +212,164 @@ graph TB
 
 ## Dosya Yapısı
 
-```
-autoclicker/
-├── src/
-│   ├── main.rs           # Ana uygulama ve UI
-│   ├── clicker.rs        # Clicker worker'ları ve SendInput
-│   └── mouse_hotkey.rs   # Mouse hook ve event dinleme
-├── tests/
-│   ├── unit_tests.rs     # Unit testler (13 test)
-│   ├── integration_tests.rs # Integration testler (10 test)
-│   ├── e2e_tests.rs      # E2E testler (8 test)
-│   ├── security_tests.rs # Security testler (11 test)
-│   └── load_stress_tests.rs # Load/Stress testler (8 test)
-├── benches/
-│   └── performance_benchmarks.rs # Performans benchmark'ları (10 bench)
-├── docs/
-│   ├── ARCHITECTURE.md   # Mimari dokümantasyon
-│   ├── API.md            # API referansı
-│   ├── USER_GUIDE.md     # Kullanım kılavuzu
-│   ├── DEVELOPMENT.md    # Geliştirme rehberi
-│   └── TESTING.md        # Test kılavuzu
-├── Cargo.toml            # Bağımlılıklar
-├── run_tests.ps1         # Test script'i
-└── README.md             # Bu dosya
+```mermaid
+graph TB
+    subgraph Root[Proje Kök Dizini]
+        CargoToml[Cargo.toml<br/>Bağımlılıklar ve konfigürasyon]
+        Readme[README.md<br/>Proje dokümantasyonu]
+        RunTests[run_tests.ps1<br/>Test script'i]
+        
+        subgraph Src[src/ - Kaynak Kodlar]
+            Main[main.rs<br/>Ana uygulama ve UI<br/>10.8 KB]
+            Clicker[clicker.rs<br/>Clicker worker'ları ve SendInput<br/>6.5 KB]
+            MouseHotkey[mouse_hotkey.rs<br/>Mouse hook ve event dinleme<br/>3.8 KB]
+            Hotkey[hotkey.rs<br/>Eski hotkey modülü<br/>4.6 KB - kullanılmıyor]
+        end
+        
+        subgraph Tests[tests/ - Test Suite 54 Test]
+            UnitTests[unit_tests.rs<br/>13 test - CPS, Duty, Timing]
+            IntegrationTests[integration_tests.rs<br/>10 test - Worker lifecycle]
+            E2ETests[e2e_tests.rs<br/>8 test - Complete workflows]
+            SecurityTests[security_tests.rs<br/>11 test - Validation, Race conditions]
+            LoadStressTests[load_stress_tests.rs<br/>8 test - High CPS, Multiple workers]
+        end
+        
+        subgraph Benches[benches/ - Benchmark'lar 10]
+            PerfBenchmarks[performance_benchmarks.rs<br/>CPS calculation, Atomic operations]
+        end
+        
+        subgraph Docs[docs/ - Dokümantasyon]
+            Architecture[ARCHITECTURE.md<br/>Mimari dokümantasyon]
+            API[API.md<br/>API referansı]
+            UserGuide[USER_GUIDE.md<br/>Kullanım kılavuzu]
+            Development[DEVELOPMENT.md<br/>Geliştirme rehberi]
+            Testing[TESTING.md<br/>Test kılavuzu]
+        end
+        
+        subgraph Other[Diğer Dosyalar]
+            Gitignore[.gitignore]
+            License[LICENSE<br/>MIT License]
+            Changelog[CHANGELOG.md]
+            Contributing[CONTRIBUTING.md]
+            Exe[AutoClicker.exe<br/>Compiled binary]
+            CalistirCmd[Calistir.cmd<br/>Hızlı çalıştırma script'i]
+        end
+    end
+    
+    style Src fill:#e1f5ff
+    style Tests fill:#fff4e1
+    style Benches fill:#e8f5e9
+    style Docs fill:#fce4ec
+    style Other fill:#f3e5f5
 ```
 
 ## Testler
 
 Proje kapsamlı bir test suite içerir:
 
+### Test Özeti
+
+| Kategori | Dosya | Test Sayısı | Kapsam |
+|----------|-------|-------------|--------|
+| **Unit Tests** | `unit_tests.rs` | 13 | CPS, Duty cycle, Timing, Boundary values |
+| **Integration Tests** | `integration_tests.rs` | 10 | Worker lifecycle, Concurrency, State transitions |
+| **E2E Tests** | `e2e_tests.rs` | 8 | Complete workflows, Dual clicker, Error recovery |
+| **Security Tests** | `security_tests.rs` | 11 | Input validation, Race conditions, Memory safety |
+| **Load/Stress Tests** | `load_stress_tests.rs` | 8 | High CPS, Multiple workers, Soak testing |
+| **Property-Based Tests** | (unit_tests.rs içinde) | 4 | Range validation, Timing consistency |
+| **Performance Benchmarks** | `performance_benchmarks.rs` | 10 | CPS calculation, Atomic operations, Thread spawn |
+
+**Toplam: 54 test + 10 benchmark**
+
+### Test Çalıştırma
+
 ```powershell
-# Tüm testleri çalıştır
+# Tüm testleri çalıştır (54 test)
 .\run_tests.ps1
 
-# Veya belirli test kategorilerini çalıştır
-cargo test --test unit_tests
-cargo test --test integration_tests
+# Belirli test kategorilerini çalıştır
+cargo test --test unit_tests        # 13 test
+cargo test --test integration_tests # 10 test
+cargo test --test e2e_tests         # 8 test
+cargo test --test security_tests    # 11 test
+cargo test --test load_stress_tests # 8 test
 
-# Benchmark'ları çalıştır
+# Benchmark'ları çalıştır (10 benchmark)
 cargo bench
 ```
+
+### Test Kapsamı
+
+#### ✅ Unit Tests (13 test)
+- CPS hesaplama mantığı
+- Duty cycle hesaplamaları
+- Button type validation
+- Running state management
+- Click counter operations
+- Timing calculations
+- Hold/Rest time calculations
+- Boundary value testing
+
+#### ✅ Integration Tests (10 test)
+- Worker thread lifecycle management
+- Multiple workers independence
+- Settings update propagation
+- Concurrent settings access
+- Timing accuracy verification
+- State transitions
+- Error handling
+- Resource cleanup
+- Timeout handling
+- Circuit breaker pattern
+
+#### ✅ E2E Tests (8 test)
+- Complete clicker workflow simulation
+- Dual clicker independence
+- Settings changes during runtime
+- Rapid start/stop cycles
+- Error recovery
+- Resource cleanup after workflow
+- High load scenarios
+- State persistence across operations
+
+#### ✅ Security Tests (11 test)
+- Input validation (CPS, duty cycle, button type)
+- Race condition prevention
+- Deadlock prevention
+- Resource exhaustion prevention
+- State corruption prevention
+- Memory safety
+- Injection prevention
+- Privilege escalation prevention
+- Audit logging
+
+#### ✅ Load/Stress Tests (8 test)
+- High CPS stress test (100 CPS sustained)
+- Multiple workers stress test (10 concurrent workers)
+- Rapid settings changes stress test
+- Memory pressure test (1000 instances)
+- Thread exhaustion test (50 threads)
+- Sustained load/soak test (5 seconds)
+- Recovery after stress
+- Concurrent access under load
+
+#### ✅ Property-Based Tests (4 test)
+- CPS range validation (1-100)
+- Duty cycle range validation (1-100%)
+- Button type validation (0-2)
+- Timing consistency
+
+#### ✅ Performance Benchmarks (10 benchmark)
+- CPS calculation performance
+- Duty cycle calculation performance
+- Timing loop performance
+- Atomic operations performance
+- Mutex operations performance
+- Thread spawn performance
+- Settings clone performance
+- Click counter increment performance
+- State check performance
+- Combined operations performance
 
 Detaylı bilgi için [Test Kılavuzu](docs/TESTING.md) sayfasına bakın.
 
