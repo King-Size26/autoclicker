@@ -8,7 +8,25 @@ eframe = { version = "0.38.0", default-features = false, features = ["glow", "de
 global-hotkey = "0.11.0"
 windows-sys = { version = "0.52", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_LibraryLoader"] }
 
+[dev-dependencies]
+proptest = "1.4"
+criterion = "0.5"
+tempfile = "3.8"
+
 [profile.release]
 opt-level = 2
 lto = "thin"
 strip = true
+
+[[test]]
+name = "integration_tests"
+path = "tests/integration_tests.rs"
+
+[[test]]
+name = "unit_tests"
+path = "tests/unit_tests.rs"
+
+[[bench]]
+name = "performance_benchmarks"
+path = "benches/performance_benchmarks.rs"
+harness = false

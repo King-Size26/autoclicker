@@ -239,9 +239,39 @@ autoclicker/
 │   ├── main.rs           # Ana uygulama ve UI
 │   ├── clicker.rs        # Clicker worker'ları ve SendInput
 │   └── mouse_hotkey.rs   # Mouse hook ve event dinleme
+├── tests/
+│   ├── unit_tests.rs     # Unit testler (13 test)
+│   └── integration_tests.rs # Integration testler (10 test)
+├── benches/
+│   └── performance_benchmarks.rs # Performans benchmark'ları (10 bench)
+├── docs/
+│   ├── ARCHITECTURE.md   # Mimari dokümantasyon
+│   ├── API.md            # API referansı
+│   ├── USER_GUIDE.md     # Kullanım kılavuzu
+│   ├── DEVELOPMENT.md    # Geliştirme rehberi
+│   └── TESTING.md        # Test kılavuzu
 ├── Cargo.toml            # Bağımlılıklar
+├── run_tests.ps1         # Test script'i
 └── README.md             # Bu dosya
 ```
+
+## Testler
+
+Proje kapsamlı bir test suite içerir:
+
+```powershell
+# Tüm testleri çalıştır
+.\run_tests.ps1
+
+# Veya belirli test kategorilerini çalıştır
+cargo test --test unit_tests
+cargo test --test integration_tests
+
+# Benchmark'ları çalıştır
+cargo bench
+```
+
+Detaylı bilgi için [Test Kılavuzu](docs/TESTING.md) sayfasına bakın.
 
 ## Bilinen Sorunlar
 
