@@ -26,6 +26,18 @@ path = "tests/integration_tests.rs"
 name = "unit_tests"
 path = "tests/unit_tests.rs"
 
+[[test]]
+name = "e2e_tests"
+path = "tests/e2e_tests.rs"
+
+[[test]]
+name = "security_tests"
+path = "tests/security_tests.rs"
+
+[[test]]
+name = "load_stress_tests"
+path = "tests/load_stress_tests.rs"
+
 [[bench]]
 name = "performance_benchmarks"
 path = "benches/performance_benchmarks.rs"

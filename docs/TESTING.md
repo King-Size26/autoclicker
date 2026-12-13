@@ -32,7 +32,44 @@ The test suite is organized into several categories:
   - Timeout handling
   - Circuit breaker pattern
 
-### 3. Performance Benchmarks (`benches/performance_benchmarks.rs`)
+### 3. E2E Tests (`tests/e2e_tests.rs`)
+- **Purpose**: Test complete end-to-end workflows
+- **Coverage**:
+  - Complete clicker workflow simulation
+  - Dual clicker independence
+  - Settings changes during runtime
+  - Rapid start/stop cycles
+  - Error recovery
+  - Resource cleanup after workflow
+  - High load scenarios
+  - State persistence across operations
+
+### 4. Security Tests (`tests/security_tests.rs`)
+- **Purpose**: Test security aspects and vulnerability prevention
+- **Coverage**:
+  - Input validation (CPS, duty cycle, button type)
+  - Race condition prevention
+  - Deadlock prevention
+  - Resource exhaustion prevention
+  - State corruption prevention
+  - Memory safety
+  - Injection prevention
+  - Privilege escalation prevention
+  - Audit logging
+
+### 5. Load/Stress Tests (`tests/load_stress_tests.rs`)
+- **Purpose**: Test system behavior under high load and stress
+- **Coverage**:
+  - High CPS stress test
+  - Multiple workers stress test
+  - Rapid settings changes stress test
+  - Memory pressure test
+  - Thread exhaustion test
+  - Sustained load (soak) test
+  - Recovery after stress
+  - Concurrent access under load
+
+### 6. Performance Benchmarks (`benches/performance_benchmarks.rs`)
 - **Purpose**: Measure performance of critical operations
 - **Coverage**:
   - CPS calculation performance
@@ -101,12 +138,20 @@ cargo bench
 - ✅ Error handling
 - ✅ Resource cleanup
 - ✅ Performance benchmarks
+- ✅ End-to-end workflows
+- ✅ Security and vulnerability prevention
+- ✅ Load and stress testing
 
 ### Test Categories Implemented
 1. **Unit Tests**: 13 tests covering core functionality
 2. **Integration Tests**: 10 tests covering component interactions
-3. **Property-Based Tests**: 4 property tests for validation
-4. **Performance Benchmarks**: 10 benchmarks for critical operations
+3. **E2E Tests**: 8 tests covering complete workflows
+4. **Security Tests**: 11 tests covering security aspects
+5. **Load/Stress Tests**: 8 tests covering high load scenarios
+6. **Property-Based Tests**: 4 property tests for validation
+7. **Performance Benchmarks**: 10 benchmarks for critical operations
+
+**Total: 54 tests + 10 benchmarks**
 
 ## Writing New Tests
 
@@ -196,13 +241,15 @@ Tests should be run:
 ## Future Enhancements
 
 Planned test additions:
-- [ ] E2E tests with actual GUI interaction
-- [ ] Security tests (input validation, injection prevention)
-- [ ] Load and stress testing
-- [ ] Soak/endurance testing
+- [x] E2E tests with actual GUI interaction
+- [x] Security tests (input validation, injection prevention)
+- [x] Load and stress testing
+- [x] Soak/endurance testing
 - [ ] Compatibility testing across Windows versions
 - [ ] Localization testing
 - [ ] Dependency security scanning
+- [ ] Regression test suite
+- [ ] Contract tests for API boundaries
 
 ## Resources
 

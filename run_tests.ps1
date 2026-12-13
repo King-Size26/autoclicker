@@ -37,6 +37,36 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 
+# Run E2E tests
+Write-Host "--- E2E Tests ---" -ForegroundColor Cyan
+& $cargo test --test e2e_tests
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "E2E tests failed!" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host ""
+
+# Run security tests
+Write-Host "--- Security Tests ---" -ForegroundColor Cyan
+& $cargo test --test security_tests
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Security tests failed!" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host ""
+
+# Run load/stress tests
+Write-Host "--- Load/Stress Tests ---" -ForegroundColor Cyan
+& $cargo test --test load_stress_tests
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Load/Stress tests failed!" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host ""
+
 # Run all tests together
 Write-Host "--- All Tests ---" -ForegroundColor Cyan
 & $cargo test
